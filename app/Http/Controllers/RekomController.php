@@ -38,12 +38,11 @@ class RekomController extends Controller
         $masalahKulitInput = $request->input('masalah_kulit');
 
         // Filter dataset
+
         $hasil = Glowgenius::where('Jenis Produk', $jenisProduk)
             ->where('Untuk Kulit', $tipeKulitInput)
-            // ->where('Masalah Kulit', $masalahKulitInput)
             ->when(!empty($masalahKulitInput), function ($query) use ($masalahKulitInput) {
-                // Kalau user pilih masalah kulit tertentu → filter berdasarkan itu
-                $query->where('Masalah Kulit', $masalahKulitInput);
+                $query->where('Masalah Kulit', 'LIKE', '%' . trim($masalahKulitInput) . '%');
             })
             ->get();
 
